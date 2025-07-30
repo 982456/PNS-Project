@@ -1,22 +1,26 @@
-﻿using FluentValidation.Results;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿// File Path: Application/Exceptions/ValidationException.cs
+using FluentValidation.Results;
 
-namespace Application.Exceptions
+public class ValidationException : ApplicationException
 {
-    public class ValidationException : ApplicationException
-    {
-        public List<string> Errors { get; set; } = new List<string>();
-        public ValidationException(ValidationResult validationResult)
-        {
-            foreach (var error in validationResult.Errors)
-            {
-                Errors.Add(error.ErrorMessage);
-            }
+    public Dictionary<string, string[]> Errors { get; } // ይህ ትክክል ነው!
 
-        }
+    public ValidationException()
+        : base("One or more validation failures have occurred.")
+    {
+        Errors = new Dictionary<string, string[]>();
+    }
+
+    public ValidationException(IEnumerable<ValidationFailure> failures)
+        : this()
+    {
+        Errors = failures
+            .GroupBy(e => e.PropertyName, e => e.ErrorMessage)
+            .ToDictionary(failureGroup => failureGroup.Key, failureGroup => failureGroup.ToArray());
+    }
+
+    public ValidationException(string message) : base(message)
+    {
+        Errors = new Dictionary<string, string[]>();
     }
 }

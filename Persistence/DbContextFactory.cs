@@ -1,28 +1,27 @@
-﻿using Microsoft.EntityFrameworkCore.Design;
+﻿// Persistence/DbContextFactory.cs
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.FileProviders;
-
+using System.IO;
 
 namespace Persistence
 {
-    public static partial class PersistenceServiceRegistrtion
+    public class DbContextFactory : IDesignTimeDbContextFactory<PnsDbContext>
     {
-        public class ECXHRDbContextFactory
-            : IDesignTimeDbContextFactory<PNSDbContext>
+        public PnsDbContext CreateDbContext(string[] args)
         {
-            public PNSDbContext CreateDbContext(string[] args)
-            {
-                IConfigurationRoot configuration = new ConfigurationBuilder()
-                    .SetBasePath(Directory.GetCurrentDirectory()).AddJsonFile("appsettings.json").Build();
-                var builder = new DbContextOptionsBuilder<PNSDbContext>();
-                var connectionString = configuration.GetConnectionString("staggingConnectionString");
-                builder.UseSqlServer(connectionString);
-                return new PNSDbContext(builder.Options);
-            }
+            var configuration = new ConfigurationBuilder()
+                // እዚህ ጋር ያለውን Path አስተካክለው! የAPI ፕሮጀክት appsettings.json ያለበትን ቦታ ነው መሆን ያለበት።
+                .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../API"))
+                .AddJsonFile("appsettings.json")
+                .Build();
 
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
+
+            var optionsBuilder = new DbContextOptionsBuilder<PnsDbContext>();
+            optionsBuilder.UseSqlServer(connectionString);
+
+            return new PnsDbContext(optionsBuilder.Options);
         }
-
     }
-
 }
