@@ -13,7 +13,7 @@ namespace Domain.Models
         public DateTime SubscribedDate { get; set; } = DateTime.UtcNow;
 
         public string UserId { get; set; } = string.Empty;
-        //public string DeviceToken { get; set; } = string.Empty;
+        public string DeviceToken { get; set; } = string.Empty;
 
         public Guid ClientApplicationId { get; set; }
         public ClientApplication? ClientApplication { get; set; } // Navigation property
