@@ -20,6 +20,7 @@ namespace Application.CQRS.ClientApplications.Handlers
             clientApplication.ApiKey = Guid.NewGuid().ToString("N"); // Generate a new unique API key
             clientApplication = await clientApplicationRepository.Add(clientApplication);
             return mapper.Map<ClientApplicationDto>(clientApplication);
+            
         }
     }
 }
