@@ -2,6 +2,8 @@
 using Application.DTO.Notification;
 using AutoMapper;
 using MediatR;
+using Application.Contracts.IRepository;
+
 
 public class GetSeenNotificationsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<GetSeenNotificationsQuery, List<NotificationDto>>
 {

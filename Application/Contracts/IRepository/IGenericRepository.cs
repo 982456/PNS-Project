@@ -1,5 +1,4 @@
-﻿// File Path: Application/Contracts/IRepository/IGenericRepository.cs
-using Domain.Common;
+﻿using Domain.Common;
 using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;

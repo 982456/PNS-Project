@@ -1,8 +1,8 @@
-﻿// File Path: Application/Contracts/IRepository/IApplicationNotificationTypeMapRepository.cs
-using Domain.Models;
+﻿using Domain.Models;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Application.Contracts.IRepository;
 
 namespace Application.Contracts.IRepository
 {

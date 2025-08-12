@@ -2,6 +2,7 @@
 using MediatR;
 using System.Collections.Generic;
 using System;
+using Application.Contracts.IRepository;
 
 namespace Application.CQRS.Notification.Queries
 {
