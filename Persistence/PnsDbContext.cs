@@ -1,51 +1,54 @@
 ﻿// File Path: Persistence/PnsDbContext.cs
-// Namespace: Persistence
-using Domain.Common; // ለ BaseDomainEntity
-using Domain.Models; // ለ ClientApplication, EmailRecipient, Notification
+using Domain.Common;
+using Domain.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
-using System.Threading;
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Persistence
 {
     public class PnsDbContext : DbContext
     {
-        public PnsDbContext(DbContextOptions<PnsDbContext> options)
-            : base(options)
-        {
-        }
+        public PnsDbContext(DbContextOptions<PnsDbContext> options) : base(options) { }
 
         public DbSet<ClientApplication> ClientApplications { get; set; }
-        public DbSet<EmailRecipient> EmailRecipients { get; set; }
         public DbSet<Notification> Notifications { get; set; }
+        public DbSet<NotificationType> NotificationTypes { get; set; }
+        public DbSet<ApplicationNotificationTypeMap> ApplicationNotificationTypeMaps { get; set; }
+        public DbSet<Priority> Priorities { get; set; }
+        public DbSet<EmailTemplate> EmailTemplates { get; set; }
+        public DbSet<NotificationHistory> NotificationHistories { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // ይህ መስመር Entity Configurations ካሉህ ይጠቅማል (ለምሳሌ Fluent API)
-            // Configurations ከሌሉህ ማስወገድ ትችላለህ ወይም በኋላ ላይ መጨመር ትችላለህ።
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(PnsDbContext).Assembly);
+            modelBuilder.Entity<ApplicationNotificationTypeMap>()
+                .HasKey(map => new { map.ClientApplicationId, map.NotificationTypeId });
+
+            modelBuilder.Entity<NotificationHistory>()
+                .HasOne(h => h.Notification)
+                .WithMany()
+                .HasForeignKey(h => h.NotificationId);
+
             base.OnModelCreating(modelBuilder);
         }
 
-        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            foreach (var entry in base.ChangeTracker.Entries<BaseDomainEntity>())
+            foreach (var entry in ChangeTracker.Entries<BaseDomainEntity>())
             {
-                // UpdatedDate የሚለውን ወደ LastModifiedDate ቀይረነዋል
-                // BaseDomainEntity ውስጥ ያለው property ስም LastModifiedDate ስለሆነ
-                entry.Entity.LastModifiedDate = DateTime.Now;
-
-                if (entry.State == EntityState.Added)
+                switch (entry.State)
                 {
-                    entry.Entity.CreatedDate = DateTime.Now;
-                    // Id ን እዚህ ማስቀመጥ አያስፈልግም፣ በ Database ውስጥ Identity ሊሆን ይችላል
-                    // ወይም በ Model ውስጥ default value ሊኖረው ይችላል።
-                    // Id ን በኮድ መመደብ ከፈለክ ግን entry.Entity.Id = Guid.NewGuid(); ማድረግ ትችላለህ
+                    case EntityState.Added:
+                        entry.Entity.CreatedDate = DateTime.Now;
+                        entry.Entity.LastModifiedDate = DateTime.Now;
+                        break;
+                    case EntityState.Modified:
+                        entry.Entity.LastModifiedDate = DateTime.Now;
+                        break;
                 }
             }
-
-            return await base.SaveChangesAsync(cancellationToken);
+            return base.SaveChangesAsync(cancellationToken);
         }
     }
 }

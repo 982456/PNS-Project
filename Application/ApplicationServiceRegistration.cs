@@ -1,29 +1,20 @@
 ﻿// File Path: Application/ApplicationServiceRegistration.cs
-// Namespace: Application
+using AutoMapper;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-using MediatR; // ለ MediatR
-using System.Reflection; // ለ Assembly.GetExecutingAssembly()
-using FluentValidation; // ለ FluentValidation
+using System.Reflection;
+using Application.CQRS.Notification.Queries;
 
 namespace Application
 {
     public static class ApplicationServiceRegistration
     {
-        public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+        public static IServiceCollection ConfigureApplicationServices(this IServiceCollection services)
         {
-            // AutoMapper ን መመዝገብ
-            // services.AddAutoMapper(Assembly.GetExecutingAssembly()); // ይህን ካልተጠቀምክ ማስወገድ ትችላለህ
+            services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
-            // MediatR ን መመዝገብ
-            services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));
-
-            // FluentValidation ን መመዝገብ
-            services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
-
-            // Pipeline Behaviors for MediatR (Validation and Unhandled Exceptions)
-            // እነዚህን Behaviours በኋላ እንጨምራለን (Behaviours ፎልደር ሲፈጠር)
-            // services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnhandledExceptionBehaviour<,>));
-            // services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
+            // MediatR ን በትክክል ለማስመዝገብ
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(GetHighPriorityNotificationsQuery).Assembly));
 
             return services;
         }

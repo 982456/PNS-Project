@@ -1,25 +1,21 @@
 ﻿// File Path: Domain/Models/ClientApplication.cs
-// Namespace: Domain.Models
-using System;
-using System.Collections.Generic;
-using Domain.Common; // 'BaseDomainEntity' እዚህ ስላለ
+// ...
+using Domain.Common;
 
 namespace Domain.Models
 {
     public class ClientApplication : BaseDomainEntity
     {
-        public string Name { get; set; } = string.Empty;
-        public string? Description { get; set; }
-        public bool IsActive { get; set; }
+        // ... ነባር properties ...
 
-        // እነዚህን properties ጨምረናል
-        public string ApiKey { get; set; } = string.Empty; // Client App የሚጠቀመው ሚስጥራዊ ቁልፍ
-        public string VapidPublicKey { get; set; } = string.Empty;
-        public string VapidPrivateKey { get; set; } = string.Empty;
+        public required string AppId { get; set; }
+        public required string Key { get; set; }
+        public required string Name { get; set; }
+        public required string Slogan { get; set; }
+        public required string Logo { get; set; }
 
-        // Navigation properties
-        // EmailRecipients የሚለውን ስም በብዙ ቁጥር አድርገነዋል ምክንያቱም ብዙ ሊሆኑ ስለሚችሉ
-        public List<EmailRecipient> EmailRecipients { get; set; } = new List<EmailRecipient>();
-        public List<Notification> Notifications { get; set; } = new List<Notification>();
+        // እነዚህን ሁለት አዲስ properties ጨምር
+        public required string SenderEmail { get; set; }
+        public required string AppPassword { get; set; }
     }
 }

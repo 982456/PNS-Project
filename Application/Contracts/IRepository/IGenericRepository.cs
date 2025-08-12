@@ -1,21 +1,21 @@
 ﻿// File Path: Application/Contracts/IRepository/IGenericRepository.cs
-// Namespace: Application.Contracts.IRepository
-using System;
-using System.Collections.Generic;
+using Domain.Common;
 using System.Linq.Expressions;
+using System.Threading;
 using System.Threading.Tasks;
-using Domain.Common; // ለ BaseDomainEntity
 
 namespace Application.Contracts.IRepository
 {
-    public interface IGenericRepository<T> where T : BaseDomainEntity // T BaseDomainEntity መሆን አለበት
+    public interface IGenericRepository<T> where T : BaseDomainEntity
     {
-        Task<T> Add(T entity);
-        Task Update(T entity);
-        Task Delete(T entity);
-        Task<T?> GetById(Guid id); // T? ማለት T null ሊሆን ይችላል
-        Task<IReadOnlyList<T>> GetAll();
-        Task<bool> Exists(Guid id);
-        Task<IEnumerable<T>> Find(Expression<Func<T, bool>> expression);
+        Task<IReadOnlyList<T>> GetAll(CancellationToken cancellationToken);
+        Task<T?> Get(Guid id, CancellationToken cancellationToken);
+        Task<T> Add(T entity, CancellationToken cancellationToken);
+        Task<bool> Update(T entity, CancellationToken cancellationToken);
+        Task<bool> Delete(T entity, CancellationToken cancellationToken);
+        Task<IReadOnlyList<T>> Find(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken);
+        Task<bool> Exists(Guid id, CancellationToken cancellationToken);
+        Task<List<T>> Get(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken);
+
     }
 }

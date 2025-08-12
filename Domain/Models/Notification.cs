@@ -1,26 +1,25 @@
 ﻿// File Path: Domain/Models/Notification.cs
-// Namespace: Domain.Models
+using Domain.Common;
 using System;
-using Domain.Common; // ለ BaseDomainEntity
-using Domain.Enums;  // ለ NotificationStatus Enum
+using System.Collections.Generic;
 
 namespace Domain.Models
 {
-    public class Notification : BaseDomainEntity // BaseDomainEntity ን inherit እንዲያደርግ አድርግ
+    public class Notification : BaseDomainEntity
     {
-        public Guid ClientApplicationId { get; set; }
-        public ClientApplication? ClientApplication { get; set; } // Navigation property
+        public required Guid ClientApplicationId { get; set; }
+        public virtual ClientApplication? ClientApplication { get; set; }
 
-        public string Title { get; set; } = string.Empty;    // ርዕስ (Subject)
-        public string Message { get; set; } = string.Empty;  // መልዕክት (Body)
-        public DateTime SentDate { get; set; }               // መልዕክቱ የተላከበት ቀን
-        public bool IsRead { get; set; }                     // መልዕክቱ ተነቦ እንደሆነ
-
-        public Guid? EmailRecipientId { get; set; }           // ይህ Notification የየትኛው EmailRecipient እንደሆነ
-        public EmailRecipient? EmailRecipient { get; set; }    // Navigation property
-
-        public string NotificationType { get; set; } = string.Empty; // የኖቲፊኬሽኑ አይነት (ለምሳሌ "Email", "SMS")
-
-        public NotificationStatus Status { get; set; } = NotificationStatus.Pending; // Default value: Pending (አሁን ከ Domain.Enums የመጣ)
+        public required List<string> To { get; set; }
+        public DateTime? ReceivedTime { get; set; }
+        public DateTime? SeenTime { get; set; }
+        public string? Secret { get; set; }
+        public string? IP { get; set; }
+        public required string Title { get; set; }
+        public required string Message { get; set; }
+        public required Guid PriorityId { get; set; }
+        public virtual Priority? Priority { get; set; }
+        public required Guid NotificationTypeId { get; set; }
+        public virtual NotificationType? NotificationType { get; set; }
     }
 }

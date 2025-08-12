@@ -1,63 +1,61 @@
 ﻿// File Path: Persistence/Repositories/GenericRepository.cs
-// Namespace: Persistence.Repositories (Namespace ን ቀይረናል)
-using Application.Contracts.IRepository; // ለ IGenericRepository<T>
+using Application.Contracts.IRepository;
+using Domain.Common;
 using Microsoft.EntityFrameworkCore;
+using Persistence;
 using System.Linq.Expressions;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Linq; // ለ .Where() እና .ToListAsync()
 
-namespace Persistence.Repositories // Namespace ን ቀይረናል
+namespace Persistence.Repositories
 {
-    // GenericRepository አሁን BaseDomainEntity ን inherit የሚያደርጉ class ዎችን ብቻ ነው የሚቀበለው
-    public class GenericRepository<T> : IGenericRepository<T> where T : Domain.Common.BaseDomainEntity
+    public class GenericRepository<T>(PnsDbContext dbContext) : IGenericRepository<T> where T : BaseDomainEntity
     {
-        private readonly PnsDbContext _context;
-
-        public GenericRepository(PnsDbContext context)
+        protected readonly PnsDbContext _dbContext = dbContext;
+        public async Task<List<T>> Get(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken)
         {
-            _context = context;
+            return await _dbContext.Set<T>()
+                .Where(predicate)
+                .ToListAsync(cancellationToken);
         }
 
-        public async Task<T> Add(T entity)
+        public async Task<IReadOnlyList<T>> GetAll(CancellationToken cancellationToken)
         {
-            await _context.Set<T>().AddAsync(entity);
-            await _context.SaveChangesAsync();
+            return await _dbContext.Set<T>().ToListAsync(cancellationToken);
+        }
+
+        public async Task<T?> Get(Guid id, CancellationToken cancellationToken)
+        {
+            return await _dbContext.Set<T>().AsNoTracking().FirstOrDefaultAsync(q => q.Id == id, cancellationToken);
+        }
+
+        public async Task<T> Add(T entity, CancellationToken cancellationToken)
+        {
+            await _dbContext.AddAsync(entity, cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
             return entity;
         }
 
-        public async Task Delete(T entity)
+        public async Task<bool> Update(T entity, CancellationToken cancellationToken)
         {
-            _context.Set<T>().Remove(entity);
-            await _context.SaveChangesAsync();
+            _dbContext.Entry(entity).State = EntityState.Modified;
+            var result = await _dbContext.SaveChangesAsync(cancellationToken);
+            return result > 0;
         }
 
-        public async Task<bool> Exists(Guid id)
+        public async Task<bool> Delete(T entity, CancellationToken cancellationToken)
         {
-            var entity = await _context.Set<T>().FindAsync(id);
-            return entity != null;
+            _dbContext.Remove(entity);
+            var result = await _dbContext.SaveChangesAsync(cancellationToken);
+            return result > 0;
         }
 
-        public async Task<IEnumerable<T>> Find(Expression<Func<T, bool>> expression)
+        public async Task<IReadOnlyList<T>> Find(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken)
         {
-            return await _context.Set<T>().Where(expression).ToListAsync();
+            return await _dbContext.Set<T>().Where(predicate).ToListAsync(cancellationToken);
         }
 
-        public async Task<IReadOnlyList<T>> GetAll()
+        public async Task<bool> Exists(Guid id, CancellationToken cancellationToken)
         {
-            return await _context.Set<T>().ToListAsync();
-        }
-
-        public async Task<T?> GetById(Guid id) // Nullable return type አድርገነዋል
-        {
-            return await _context.Set<T>().FindAsync(id);
-        }
-
-        public async Task Update(T entity)
-        {
-            _context.Entry(entity).State = EntityState.Modified;
-            await _context.SaveChangesAsync();
+            return await _dbContext.Set<T>().AnyAsync(q => q.Id == id, cancellationToken);
         }
     }
 }

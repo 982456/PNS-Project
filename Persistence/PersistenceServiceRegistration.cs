@@ -1,28 +1,31 @@
 ﻿// File Path: Persistence/PersistenceServiceRegistration.cs
-// Namespace: Persistence (ይህ ነው ትክክለኛው Namespace)
-using Microsoft.EntityFrameworkCore;
+using Application.Contracts.IRepository;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Application.Contracts.IRepository; // ለ IGenericRepository እና INotificationRepository
-using Persistence.Repositories; // **ይህ መስመር ነው Namespace ወደ Persistence.Repositories የሚያመለክተው**
+using Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
 
-namespace Persistence // **ይህ የ PersistenceServiceRegistration class's Namespace ነው**
+namespace Persistence
 {
     public static class PersistenceServiceRegistration
     {
-        public static IServiceCollection AddPersistenceServices(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection ConfigurePersistenceServices(this IServiceCollection services, IConfiguration configuration)
         {
-            // PnsDbContext ን መመዝገብ
             services.AddDbContext<PnsDbContext>(options =>
-            {
-                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
-            });
+                options.UseSqlServer(configuration.GetConnectionString("PnsConnectionString")));
 
-            // Generic Repository ን መመዝገብ (ለማንኛውም BaseDomainEntity የሚወርስ class)
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
-            // Notification Repository ን መመዝገብ (ለNotification Entity ብቻ)
+            // Register all your specific repositories
+            services.AddScoped<IClientApplicationRepository, ClientApplicationRepository>();
             services.AddScoped<INotificationRepository, NotificationRepository>();
+            services.AddScoped<INotificationHistoryRepository, NotificationHistoryRepository>();
+            services.AddScoped<INotificationTypeRepository, NotificationTypeRepository>();
+            services.AddScoped<IApplicationNotificationTypeMapRepository, ApplicationNotificationTypeMapRepository>();
+            services.AddScoped<IEmailTemplateRepository, EmailTemplateRepository>();
+            services.AddScoped<IPriorityRepository, PriorityRepository>();
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
         }
