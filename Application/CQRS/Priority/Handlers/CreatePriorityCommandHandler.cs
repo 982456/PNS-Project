@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Priority/Handlers/CreatePriorityCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.Priority.Commands;
 using Application.DTO.Priority.Validator;
 using Application.Responses;

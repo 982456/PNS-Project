@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ClientApplication/Commands/DeleteClientApplicationCommand.cs
-using MediatR;
+﻿using MediatR;
 using System;
 
 namespace Application.CQRS.ClientApplication.Commands

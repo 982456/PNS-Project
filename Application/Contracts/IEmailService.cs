@@ -1,5 +1,4 @@
-﻿// File Path: Application/Contracts/IEmailService.cs
-using Application.Models.Email;
+﻿using Application.Models.Email;
 using System;
 using System.Threading.Tasks;
 

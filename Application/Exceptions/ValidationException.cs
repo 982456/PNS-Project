@@ -1,5 +1,4 @@
-﻿// File Path: Application/Exceptions/ValidationException.cs
-using FluentValidation.Results;
+﻿using FluentValidation.Results;
 using System;
 using System.Collections.Generic;
 using System.Linq;

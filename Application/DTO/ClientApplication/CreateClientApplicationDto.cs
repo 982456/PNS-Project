@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/ClientApplication/CreateClientApplicationDto.cs
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTO.ClientApplication
 {
@@ -9,7 +8,7 @@ namespace Application.DTO.ClientApplication
         public required string AppId { get; set; }
 
         [Required]
-        public required string Key { get; set; } // ⭐ ይህንን ጨምር ⭐
+        public required string Key { get; set; } 
 
         [Required]
         public required string Name { get; set; }

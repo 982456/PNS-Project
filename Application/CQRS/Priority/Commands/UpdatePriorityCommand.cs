@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Priority/Commands/UpdatePriorityCommand.cs
-using Application.DTO.Priority;
+﻿using Application.DTO.Priority;
 using MediatR;
 
 namespace Application.CQRS.Priority.Commands

@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ApplicationNotificationTypeMap/Handlers/GetApplicationNotificationTypeMapDetailQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.ApplicationNotificationTypeMap.Queries;
 using Application.DTO.ApplicationNotificationTypeMap;
 using Application.Exceptions;

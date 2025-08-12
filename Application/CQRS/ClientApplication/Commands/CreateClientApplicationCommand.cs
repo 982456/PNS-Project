@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ClientApplication/Commands/CreateClientApplicationCommand.cs
-using Application.DTO.ClientApplication;
+﻿using Application.DTO.ClientApplication;
 using Application.Responses;
 using MediatR;
 

@@ -1,4 +1,4 @@
-﻿// File Path: Domain/Models/Notification.cs
+﻿// File Path: Domain/Models/Notification.
 using Domain.Common;
 using System;
 using System.Collections.Generic;

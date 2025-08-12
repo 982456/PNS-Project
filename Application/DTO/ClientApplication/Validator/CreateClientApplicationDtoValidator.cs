@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/ClientApplication/Validator/CreateClientApplicationDtoValidator.cs
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Application.DTO.ClientApplication.Validator
 {

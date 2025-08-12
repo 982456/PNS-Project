@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ClientApplication/Handlers/GetClientApplicationDetailQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.ClientApplication.Queries;
 using Application.DTO.ClientApplication;
 using Application.Exceptions;

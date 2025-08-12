@@ -1,5 +1,4 @@
-﻿// File Path: Domain/Models/NotificationHistory.cs
-using Domain.Common;
+﻿using Domain.Common;
 using System;
 
 namespace Domain.Models

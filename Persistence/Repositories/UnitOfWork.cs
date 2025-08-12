@@ -1,5 +1,4 @@
-﻿// File Path: Persistence/Repositories/UnitOfWork.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Domain.Models;
 using Persistence;
 using System;
@@ -12,7 +11,6 @@ namespace Persistence.Repositories
     {
         private readonly PnsDbContext _dbContext;
 
-        // Repositoriesን ለማስተዳደር የሚረዱ properties
         public IClientApplicationRepository ClientApplications { get; }
         public INotificationRepository Notifications { get; }
         public INotificationHistoryRepository NotificationHistories { get; }
@@ -30,7 +28,7 @@ namespace Persistence.Repositories
             IApplicationNotificationTypeMapRepository applicationNotificationTypeMapRepository,
             IEmailTemplateRepository emailTemplateRepository,
             IPriorityRepository priorityRepository,
-            IGenericRepository<NotificationHistory> notificationHistoryGenericRepository) // ይህንን መስመር አክል
+            IGenericRepository<NotificationHistory> notificationHistoryGenericRepository) 
         {
             _dbContext = dbContext;
             ClientApplications = clientApplicationRepository;
@@ -40,7 +38,7 @@ namespace Persistence.Repositories
             ApplicationNotificationTypeMaps = applicationNotificationTypeMapRepository;
             EmailTemplates = emailTemplateRepository;
             Priorities = priorityRepository;
-            NotificationHistory = notificationHistoryGenericRepository; // ይህንን መስመር አክል
+            NotificationHistory = notificationHistoryGenericRepository; 
         }
 
         public async Task<int> Save(CancellationToken cancellationToken)

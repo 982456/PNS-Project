@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ApplicationNotificationTypeMap/Handlers/DeleteApplicationNotificationTypeMapCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.ApplicationNotificationTypeMap.Commands;
 using Application.Exceptions;
 using MediatR;

@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Notification/Handlers/CreateNotificationCommandHandler.cs
-using Application.Contracts;
+﻿using Application.Contracts;
 using Application.Contracts.IRepository;
 using Application.CQRS.Notification.Commands;
 using Application.DTO.Notification;

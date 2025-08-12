@@ -1,5 +1,4 @@
-﻿// File Path: Domain/Models/EmailTemplate.cs
-using Domain.Common;
+﻿using Domain.Common;
 using System;
 
 namespace Domain.Models

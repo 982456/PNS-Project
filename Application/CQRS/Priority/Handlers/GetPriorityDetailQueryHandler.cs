@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Priority/Handlers/GetPriorityDetailQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.Priority.Queries;
 using Application.DTO.Priority;
 using Application.Exceptions;

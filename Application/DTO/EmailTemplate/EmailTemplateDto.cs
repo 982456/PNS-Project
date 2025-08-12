@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/EmailTemplate/EmailTemplateDto.cs
-using System;
+﻿using System;
 
 namespace Application.DTO.EmailTemplate
 {

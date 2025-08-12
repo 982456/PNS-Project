@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/NotificationType/Handlers/GetNotificationTypesListQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.NotificationType.Queries;
 using Application.DTO.NotificationType;
 using AutoMapper;

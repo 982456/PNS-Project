@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Notification/Commands/MarkNotificationAsSeenCommand.cs
-using MediatR;
+﻿using MediatR;
 using System;
 
 namespace Application.CQRS.Notification.Commands

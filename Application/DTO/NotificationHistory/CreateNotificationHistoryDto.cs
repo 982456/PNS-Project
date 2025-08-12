@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/NotificationHistory/CreateNotificationHistoryDto.cs
-using System;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTO.NotificationHistory

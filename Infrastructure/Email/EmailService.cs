@@ -1,5 +1,4 @@
-﻿// File Path: Infrastructure/Email/EmailService.cs
-using Application.Contracts;
+﻿using Application.Contracts;
 using Application.Models.Email;
 using Microsoft.Extensions.Options;
 using System;

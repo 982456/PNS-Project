@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Notification/Handlers/GetNotificationDetailQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.Notification.Queries;
 using Application.DTO.Notification;
 using Application.Exceptions;

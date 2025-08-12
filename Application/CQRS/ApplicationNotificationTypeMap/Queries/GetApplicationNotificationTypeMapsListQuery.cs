@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ApplicationNotificationTypeMap/Queries/GetApplicationNotificationTypeMapsListQuery.cs
-using Application.DTO.ApplicationNotificationTypeMap;
+﻿using Application.DTO.ApplicationNotificationTypeMap;
 using MediatR;
 using System.Collections.Generic;
 

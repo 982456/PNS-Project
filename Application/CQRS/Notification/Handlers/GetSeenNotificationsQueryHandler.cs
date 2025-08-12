@@ -1,7 +1,4 @@
-﻿// File Path: Application/CQRS/Notification/Handlers/GetSeenNotificationsQueryHandler.cs
-// ይህ ኮድ አሁን ከላይ ባለው የRepository ማስተካከያ መሰረት በትክክል ይሰራል
-using Application.Contracts.IRepository;
-using Application.CQRS.Notification.Queries;
+﻿using Application.CQRS.Notification.Queries;
 using Application.DTO.Notification;
 using AutoMapper;
 using MediatR;

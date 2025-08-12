@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/EmailTemplate/Handlers/GetEmailTemplateDetailQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.EmailTemplate.Queries;
 using Application.DTO.EmailTemplate;
 using Application.Exceptions;

@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/EmailTemplate/Validator/CreateEmailTemplateDtoValidator.cs
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Application.DTO.EmailTemplate.Validator
 {

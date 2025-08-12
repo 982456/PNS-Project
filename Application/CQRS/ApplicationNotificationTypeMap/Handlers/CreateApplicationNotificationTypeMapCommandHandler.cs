@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ApplicationNotificationTypeMap/Handlers/CreateApplicationNotificationTypeMapCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.ApplicationNotificationTypeMap.Commands;
 using Application.DTO.ApplicationNotificationTypeMap.Validator;
 using Application.Responses;

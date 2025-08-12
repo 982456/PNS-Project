@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/ApplicationNotificationTypeMap/ApplicationNotificationTypeMapDto.cs
-using System;
+﻿using System;
 
 namespace Application.DTO.ApplicationNotificationTypeMap
 {

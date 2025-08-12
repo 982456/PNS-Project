@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/Notification/Validator/UpdateNotificationDtoValidator.cs
-using FluentValidation;
+﻿using FluentValidation;
 using System;
 
 namespace Application.DTO.Notification.Validator

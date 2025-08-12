@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/NotificationHistory/Handlers/GetNotificationHistoriesListQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.NotificationHistory.Queries;
 using Application.DTO.NotificationHistory;
 using AutoMapper;

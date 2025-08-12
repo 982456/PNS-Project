@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/ClientApplication/UpdateClientApplicationDto.cs
-using System;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTO.ClientApplication

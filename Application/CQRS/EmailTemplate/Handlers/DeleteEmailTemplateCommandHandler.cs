@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/EmailTemplate/Handlers/DeleteEmailTemplateCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.EmailTemplate.Commands;
 using Application.Exceptions;
 using Domain.Models;

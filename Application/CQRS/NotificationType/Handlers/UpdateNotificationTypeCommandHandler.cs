@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/NotificationType/Handlers/UpdateNotificationTypeCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.NotificationType.Commands;
 using Application.DTO.NotificationType.Validator;
 using Application.Exceptions;

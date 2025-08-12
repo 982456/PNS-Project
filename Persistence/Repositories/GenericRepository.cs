@@ -1,5 +1,4 @@
-﻿// File Path: Persistence/Repositories/GenericRepository.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Domain.Common;
 using Microsoft.EntityFrameworkCore;
 using Persistence;

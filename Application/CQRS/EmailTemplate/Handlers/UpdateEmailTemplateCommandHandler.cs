@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/EmailTemplate/Handlers/UpdateEmailTemplateCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.EmailTemplate.Commands;
 using Application.DTO.EmailTemplate.Validator;
 using Application.Exceptions;

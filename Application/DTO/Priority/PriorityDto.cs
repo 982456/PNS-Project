@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/Priority/PriorityDto.cs
-using System;
+﻿using System;
 
 namespace Application.DTO.Priority
 {

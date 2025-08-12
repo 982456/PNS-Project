@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ClientApplication/Handlers/GetClientApplicationsListQueryHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.ClientApplication.Queries;
 using Application.DTO.ClientApplication;
 using AutoMapper;

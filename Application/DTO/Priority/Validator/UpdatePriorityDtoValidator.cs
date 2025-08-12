@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/Priority/Validator/UpdatePriorityDtoValidator.cs
-using FluentValidation;
+﻿using FluentValidation;
 using System;
 
 namespace Application.DTO.Priority.Validator

@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Priority/Queries/GetPrioritiesListQuery.cs
-using Application.DTO.Priority;
+﻿using Application.DTO.Priority;
 using MediatR;
 using System.Collections.Generic;
 

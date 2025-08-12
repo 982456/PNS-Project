@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/NotificationHistory/Queries/GetNotificationHistoriesListQuery.cs
-using Application.DTO.NotificationHistory;
+﻿using Application.DTO.NotificationHistory;
 using MediatR;
 using System.Collections.Generic;
 

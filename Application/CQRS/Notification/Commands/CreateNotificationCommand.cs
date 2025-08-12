@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Notification/Commands/CreateNotificationCommand.cs
-using Application.DTO.Notification;
+﻿using Application.DTO.Notification;
 using Application.Responses;
 using MediatR;
 

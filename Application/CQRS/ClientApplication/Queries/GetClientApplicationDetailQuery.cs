@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ClientApplication/Queries/GetClientApplicationDetailQuery.cs
-using Application.DTO.ClientApplication;
+﻿using Application.DTO.ClientApplication;
 using MediatR;
 using System;
 

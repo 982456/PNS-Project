@@ -1,5 +1,4 @@
-﻿// File Path: API/Controllers/NotificationController.cs
-using Application.CQRS.Notification.Commands;
+﻿using Application.CQRS.Notification.Commands;
 using Application.CQRS.Notification.Queries;
 using Application.DTO.Notification;
 using Application.Responses;

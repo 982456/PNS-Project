@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/NotificationType/Queries/GetNotificationTypesListQuery.cs
-using Application.DTO.NotificationType;
+﻿using Application.DTO.NotificationType;
 using MediatR;
 using System.Collections.Generic;
 

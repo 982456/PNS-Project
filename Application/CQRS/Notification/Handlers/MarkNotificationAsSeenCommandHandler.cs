@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Notification/Handlers/MarkNotificationAsSeenCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.Notification.Commands;
 using MediatR;
 using System;

@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ApplicationNotificationTypeMap/Commands/CreateApplicationNotificationTypeMapCommand.cs
-using Application.DTO.ApplicationNotificationTypeMap;
+﻿using Application.DTO.ApplicationNotificationTypeMap;
 using Application.Responses;
 using MediatR;
 

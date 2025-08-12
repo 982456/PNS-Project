@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/EmailTemplate/Queries/GetEmailTemplateDetailQuery.cs
-using Application.DTO.EmailTemplate;
+﻿using Application.DTO.EmailTemplate;
 using MediatR;
 using System;
 

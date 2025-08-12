@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/NotificationType/Handlers/DeleteNotificationTypeCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.NotificationType.Commands;
 using Application.Exceptions;
 using Domain.Models;

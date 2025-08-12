@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/EmailTemplate/UpdateEmailTemplateDto.cs
-using System;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTO.EmailTemplate

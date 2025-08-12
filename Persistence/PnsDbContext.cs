@@ -1,5 +1,4 @@
-﻿// File Path: Persistence/PnsDbContext.cs
-using Domain.Common;
+﻿using Domain.Common;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;

@@ -1,5 +1,4 @@
-﻿// File Path: API/Controllers/ClientApplicationController.cs
-using Application.CQRS.ClientApplication.Commands;
+﻿using Application.CQRS.ClientApplication.Commands;
 using Application.CQRS.ClientApplication.Queries;
 using Application.DTO.ClientApplication;
 using Application.Responses;

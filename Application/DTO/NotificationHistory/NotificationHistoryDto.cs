@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/NotificationHistory/NotificationHistoryDto.cs
-using System;
+﻿using System;
 
 namespace Application.DTO.NotificationHistory
 {

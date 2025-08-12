@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/Priority/UpdatePriorityDto.cs
-using System;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTO.Priority

@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/Priority/Handlers/DeletePriorityCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.Priority.Commands;
 using Application.Exceptions;
 using Domain.Models;

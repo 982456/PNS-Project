@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/EmailTemplate/Commands/DeleteEmailTemplateCommand.cs
-using MediatR;
+﻿using MediatR;
 using System;
 
 namespace Application.CQRS.EmailTemplate.Commands

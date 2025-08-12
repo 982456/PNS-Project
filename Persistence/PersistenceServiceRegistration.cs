@@ -1,5 +1,4 @@
-﻿// File Path: Persistence/PersistenceServiceRegistration.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Persistence.Repositories;

@@ -1,5 +1,4 @@
-﻿// File Path: Domain/Common/BaseDomainEntity.cs
-using System;
+﻿using System;
 
 namespace Domain.Common
 {

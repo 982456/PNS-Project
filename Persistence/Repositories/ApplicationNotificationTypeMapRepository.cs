@@ -1,5 +1,4 @@
-﻿// File Path: Persistence/Repositories/ApplicationNotificationTypeMapRepository.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using Persistence;

@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/ClientApplication/ClientApplicationDto.cs
-using System;
+﻿using System;
 
 namespace Application.DTO.ClientApplication
 {

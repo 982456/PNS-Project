@@ -1,5 +1,4 @@
-﻿// File Path: API/Program.cs
-using Application;
+﻿using Application;
 using Application.Contracts;
 using Infrastructure.Email;
 using Microsoft.EntityFrameworkCore;

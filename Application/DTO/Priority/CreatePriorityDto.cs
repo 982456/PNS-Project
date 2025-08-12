@@ -1,5 +1,4 @@
-﻿// File Path: Application/DTO/Priority/CreatePriorityDto.cs
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTO.Priority
 {

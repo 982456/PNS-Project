@@ -1,5 +1,4 @@
-﻿// File Path: Application/CQRS/ClientApplication/Handlers/DeleteClientApplicationCommandHandler.cs
-using Application.Contracts.IRepository;
+﻿using Application.Contracts.IRepository;
 using Application.CQRS.ClientApplication.Commands;
 using Application.Exceptions;
 using Domain.Models;
